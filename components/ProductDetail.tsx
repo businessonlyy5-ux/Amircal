@@ -38,13 +38,13 @@ export default function ProductDetail({ p, related, upsell, beforeAfter, demoSto
   const PERKS = [
     { t: T('Suivi de commande', 'Order tracking'), d: T('Numéro de suivi dès l’expédition', 'Tracking number once shipped') },
     { t: T('Paiement sécurisé', 'Secure payment'), d: T('Aucune carte stockée sur AMIRCAL', 'No card data stored on AMIRCAL') },
-    { t: T('USD et HTG', 'USD and HTG'), d: T('Prix affichés dans votre devise', 'Prices shown in your currency') },
+    { t: T('Livraison en 3 à 5 jours', 'Delivery in 3 to 5 days'), d: T('Partout aux États-Unis', 'Across the United States') },
     { t: T('Service client', 'Customer service'), d: T('Une équipe pour vous aider', 'A team to help you') },
   ];
   const FAQ = [
-    [T('Quand vais-je recevoir ma commande ?', 'When will I receive my order?'), T('États-Unis : 7 à 14 jours. Haïti : 14 à 25 jours. Délais provisoires, confirmés avec le fournisseur.', 'United States: 7 to 14 days. Haiti: 14 to 25 days. Provisional estimates, confirmed with the supplier.')],
+    [T('Quand vais-je recevoir ma commande ?', 'When will I receive my order?'), T('Livraison aux États-Unis en 3 à 5 jours.', 'Delivery across the United States in 3 to 5 days.')],
     [T('Comment suivre mon colis ?', 'How do I track my parcel?'), T('Un numéro de suivi est ajouté à votre commande dès l’expédition, visible dans votre compte.', 'A tracking number is added to your order as soon as it ships, visible in your account.')],
-    [T('Puis-je payer en gourdes (HTG) ?', 'Can I pay in gourdes (HTG)?'), T('Les prix peuvent être affichés en HTG. La devise de paiement dépend du prestataire de paiement activé.', 'Prices can be displayed in HTG. The payment currency depends on the payment provider that is enabled.')],
+    [T('Livrez-vous en dehors des États-Unis ?', 'Do you ship outside the United States?'), T('Pour le moment, nous livrons uniquement aux États-Unis. Les prix sont en dollars américains (USD).', 'For now, we only ship within the United States. Prices are in US dollars (USD).')],
     [T('Que faire si j’ai un problème avec ma commande ?', 'What if I have a problem with my order?'), T('Contactez le service client avec votre numéro de commande : nous vous répondons au plus vite.', 'Contact customer service with your order number: we will get back to you as soon as possible.')],
   ];
 
@@ -89,7 +89,7 @@ export default function ProductDetail({ p, related, upsell, beforeAfter, demoSto
 
   const { get } = useProductsByIds([...cart.map((l) => l.id), ...seenIds]);
   const seen = seenIds.map(get).filter((x): x is Product => !!x);
-  const threshold = currency === 'USD' ? 50 : 100;
+  const threshold = 50;
   const cartSub = cart.reduce((s, l) => s + (get(l.id)?.price ?? 0) * l.qty, 0);
   const left = Math.max(0, threshold - cartSub);
   const chip = (on: boolean) => 'mr-1.5 mb-1.5 rounded border px-3.5 py-2 text-sm ' + (on ? 'border-ink bg-ink text-paper' : 'border-neutral-400');
@@ -174,7 +174,7 @@ export default function ProductDetail({ p, related, upsell, beforeAfter, demoSto
           <ul className='mt-5 grid grid-cols-2 gap-2'>
             {PERKS.map((x) => (<li key={x.t} className='rounded border border-neutral-200 p-2.5 text-xs'><b className='block text-[13px]'>{x.t}</b>{x.d}</li>))}
           </ul>
-          <p className='mt-3 text-xs text-neutral-600'>{T('Livraison estimée : États-Unis 7 à 14 jours · Haïti 14 à 25 jours (provisoire).', 'Estimated delivery: United States 7 to 14 days · Haiti 14 to 25 days (provisional).')}</p>
+          <p className='mt-3 text-xs text-neutral-600'>{T('Livraison estimée : 3 à 5 jours partout aux États-Unis.', 'Estimated delivery: 3 to 5 days across the United States.')}</p>
         </div>
       </div>
 
@@ -222,7 +222,7 @@ export default function ProductDetail({ p, related, upsell, beforeAfter, demoSto
         <div className='min-w-0'>
           <h2 className='mb-2 text-xl font-bold'>{T('Pourquoi commander chez AMIRCAL', 'Why order from AMIRCAL')}</h2>
           <ul className='space-y-2 text-sm'>
-            {[T('Commandez en USD ou en HTG', 'Order in USD or HTG'), T('Suivi de colis disponible dans votre compte', 'Parcel tracking in your account'), T('Paiement sécurisé par un prestataire externe', 'Secure payment through an external provider'), T('Livraison vers les États-Unis et Haïti', 'Delivery to the United States and Haiti')].map((t) => (<li key={t} className='flex gap-2'><span aria-hidden>✓</span>{t}</li>))}
+            {[T('Prix en dollars américains (USD)', 'Prices in US dollars (USD)'), T('Suivi de colis disponible dans votre compte', 'Parcel tracking in your account'), T('Paiement sécurisé par un prestataire externe', 'Secure payment through an external provider'), T('Livraison partout aux États-Unis en 3 à 5 jours', 'Delivery across the United States in 3 to 5 days')].map((t) => (<li key={t} className='flex gap-2'><span aria-hidden>✓</span>{t}</li>))}
           </ul>
         </div>
         <div className='min-w-0 break-words rounded border border-neutral-200 p-4 text-sm leading-relaxed'>
