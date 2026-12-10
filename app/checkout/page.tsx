@@ -38,7 +38,7 @@ function Summary({ lines, sub, disc, ship, currency }: { lines: Line[]; sub: num
 }
 
 export default function CheckoutPage() {
-  const { cart, currency, setCurrency } = useStore();
+  const { cart, currency } = useStore();
   const { get, loading } = useProductsByIds(cart.map((l) => l.id));
   const { promo, apply, clear } = usePromo();
   const [done, setDone] = useState(false);
@@ -48,7 +48,6 @@ export default function CheckoutPage() {
   const disc = bestDiscount(sub, qtyTotal, promo);
   const ship = shippingFor(currency, sub - disc.amount);
   const total = sub - disc.amount + ship;
-  const haiti = currency === 'HTG';
   const inp = 'mt-1 block w-full min-w-0 rounded border border-ink bg-paper px-3 py-3 text-base';
   const lab = 'block min-w-0 text-sm font-medium';
 
@@ -87,25 +86,21 @@ export default function CheckoutPage() {
           <section className='min-w-0 space-y-3 rounded border border-neutral-200 p-4'>
             <h2 className='font-bold'>1. Contact</h2>
             <label className={lab}>E-mail<input required type='email' inputMode='email' autoComplete='email' placeholder='vous@exemple.com' className={inp} /></label>
-            <label className={lab}>Téléphone<input required type='tel' inputMode='tel' autoComplete='tel' placeholder={haiti ? '+509 …' : '+1 …'} className={inp} /></label>
+            <label className={lab}>Téléphone<input required type='tel' inputMode='tel' autoComplete='tel' placeholder='+1 …' className={inp} /></label>
           </section>
 
           <section className='min-w-0 space-y-3 rounded border border-neutral-200 p-4'>
             <h2 className='font-bold'>2. Livraison</h2>
-            <label className={lab}>Pays
-              <select value={haiti ? 'HT' : 'US'} onChange={(e) => setCurrency(e.target.value === 'US' ? 'USD' : 'HTG')} autoComplete='country' className={inp}>
-                <option value='US'>États-Unis (USD)</option><option value='HT'>Haïti (HTG)</option>
-              </select>
-            </label>
+            <p className='text-sm'>Pays : <b>États-Unis</b> <span className='text-neutral-600'>(livraison aux États-Unis uniquement)</span></p>
             <label className={lab}>Nom complet<input required autoComplete='name' className={inp} /></label>
             <label className={lab}>Adresse<input required autoComplete='address-line1' className={inp} /></label>
             <label className={lab}>Complément d’adresse (facultatif)<input autoComplete='address-line2' className={inp} /></label>
             <div className='grid grid-cols-2 gap-3'>
               <label className={lab}>Ville<input required autoComplete='address-level2' className={inp} /></label>
-              <label className={lab}>{haiti ? 'Département' : 'État'}<input required={!haiti} autoComplete='address-level1' className={inp} /></label>
+              <label className={lab}>État<input required autoComplete='address-level1' className={inp} /></label>
             </div>
-            <label className={lab}>Code postal{haiti ? ' (facultatif)' : ''}<input required={!haiti} inputMode='numeric' autoComplete='postal-code' className={inp} /></label>
-            <p className='text-xs text-neutral-600'>Livraison estimée : {haiti ? 'Haïti 14 à 25 jours' : 'États-Unis 7 à 14 jours'} (provisoire).</p>
+            <label className={lab}>Code postal (ZIP)<input required inputMode='numeric' autoComplete='postal-code' className={inp} /></label>
+            <p className='text-xs text-neutral-600'>Livraison estimée : 3 à 5 jours.</p>
           </section>
 
           <section className='min-w-0 space-y-2 rounded border border-neutral-200 p-4'>

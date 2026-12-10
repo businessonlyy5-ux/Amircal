@@ -33,7 +33,7 @@ export default function CartPage() {
   const subAfter = sub - disc.amount;
   const ship = shippingFor(currency, subAfter);
   const total = subAfter + ship;
-  const threshold = currency === 'USD' ? 50 : 100;
+  const threshold = 50;
   const left = Math.max(0, threshold - subAfter);
   const firstCat = lines[0]?.p.category;
   const inCart = new Set(lines.map((l) => l.id));
@@ -107,7 +107,7 @@ export default function CartPage() {
             <div className='flex justify-between border-t border-neutral-300 pt-2 text-base font-bold'><dt>Total</dt><dd>{formatMoney(total, currency)}</dd></div>
           </dl>
           <PromoBox promo={promo} apply={apply} clear={clear} />
-          <p className='mt-3 text-xs text-neutral-600'>Livraison estimée : États-Unis 7 à 14 jours · Haïti 14 à 25 jours (provisoire).</p>
+          <p className='mt-3 text-xs text-neutral-600'>Livraison estimée : 3 à 5 jours aux États-Unis.</p>
           <Link href='/checkout' className='mt-4 block rounded bg-ink py-3.5 text-center font-bold text-paper'>Passer la commande</Link>
           <ul className='mt-4 grid grid-cols-2 gap-2'>{TRUST.map(([t, d]) => (<li key={t} className='rounded border border-neutral-200 p-2 text-[11px] leading-snug'><b className='block text-xs'>{t}</b>{d}</li>))}</ul>
         </aside>
